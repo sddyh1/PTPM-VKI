@@ -1,6 +1,5 @@
-from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import Select, WebDriverWait
+from selenium.webdriver.support.ui import Select
 
 
 class CalculatorPage:
@@ -18,17 +17,7 @@ class CalculatorPage:
         self.driver = driver
 
     def open(self):
-        for attempt in range(3):
-            try:
-                self.driver.get(self._URL)
-                WebDriverWait(self.driver, 10).until(
-                    lambda driver: driver.find_element(*self._RESULT).text == "0 + 0 = 0",
-                    "Калькулятор не загрузил начальный результат",
-                )
-                return
-            except TimeoutException:
-                if attempt == 2:
-                    raise
+        self.driver.get(self._URL)
 
     def enter_first_number(self, number):
         field = self.driver.find_element(*self._FIRST_NUMBER)
