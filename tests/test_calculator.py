@@ -8,7 +8,6 @@ from pages.calculator_page import CalculatorPage
 class CalculatorTests(unittest.TestCase):
     def setUp(self):
         options = webdriver.EdgeOptions()
-        options.add_argument("--headless=new")
         options.page_load_strategy = "eager"
         self.driver = webdriver.Edge(options=options)
         self.driver.set_page_load_timeout(25)
